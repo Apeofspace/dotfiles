@@ -5,84 +5,132 @@ model: opencode-go/deepseek-v4.1-flash
 hidden: true
 steps: 25
 permissions:
-  # Deny everything first, then open the surface a check run needs.
-  - { action: "*",         resource: "*", effect: "deny" }
-  - { action: "read",      resource: "*", effect: "allow" }
-  - { action: "glob",      resource: "*", effect: "allow" }
-  - { action: "grep",      resource: "*", effect: "allow" }
-  - { action: "shell",     resource: "*", effect: "allow" }
-  - { action: "external_directory", resource: "*", effect: "allow" }
-  - { action: "skill",     resource: "*", effect: "allow" }
+  - { action: "*",          resource: "*",           effect: "deny" }
+  - { action: "read",       resource: "*",           effect: "allow" }
+  - { action: "glob",       resource: "*",           effect: "allow" }
+  - { action: "grep",       resource: "*",           effect: "allow" }
+  - { action: "shell",      resource: "*",           effect: "allow" }
+  - { action: "skill",      resource: "*",           effect: "allow" }
+  - { action: "external_directory", resource: "*",   effect: "allow" }
+  - { action: "edit",       resource: "*",           effect: "deny" }
+  - { action: "subagent",   resource: "*",           effect: "deny" }
+  - { action: "question",   resource: "*",           effect: "deny" }
+  - { action: "webfetch",   resource: "*",           effect: "deny" }
+  - { action: "websearch",  resource: "*",           effect: "deny" }
 
-  # Never change the repository or spawn another agent.
-  - { action: "edit",      resource: "*", effect: "deny" }
-  - { action: "subagent",  resource: "*", effect: "deny" }
-  - { action: "question",  resource: "*", effect: "deny" }
-  - { action: "webfetch",  resource: "*", effect: "deny" }
-  - { action: "websearch", resource: "*", effect: "deny" }
+  # Read-only git, so it can see what changed.
+  - { action: "shell",      resource: "git status *",     effect: "allow" }
+  - { action: "shell",      resource: "git diff *",       effect: "allow" }
+  - { action: "shell",      resource: "git log *",        effect: "allow" }
+  - { action: "shell",      resource: "git show *",       effect: "allow" }
+  - { action: "shell",      resource: "git ls-files *",   effect: "allow" }
 
-  # Mutation guard — re-asserted after the broad shell allow.
-  - { action: "shell", resource: "git add*",       effect: "deny" }
-  - { action: "shell", resource: "git commit*",    effect: "deny" }
-  - { action: "shell", resource: "git push*",      effect: "deny" }
-  - { action: "shell", resource: "git checkout*",  effect: "deny" }
-  - { action: "shell", resource: "git restore*",   effect: "deny" }
-  - { action: "shell", resource: "git reset*",     effect: "deny" }
-  - { action: "shell", resource: "git clean*",     effect: "deny" }
-  - { action: "shell", resource: "git stash*",     effect: "deny" }
-  - { action: "shell", resource: "git rm*",        effect: "deny" }
-  - { action: "shell", resource: "git mv*",        effect: "deny" }
-  - { action: "shell", resource: "git apply*",     effect: "deny" }
-  - { action: "shell", resource: "git am*",        effect: "deny" }
-  - { action: "shell", resource: "rm *",           effect: "deny" }
-  - { action: "shell", resource: "mv *",           effect: "deny" }
-  - { action: "shell", resource: "cp *",           effect: "deny" }
-  - { action: "shell", resource: "touch *",        effect: "deny" }
-  - { action: "shell", resource: "truncate *",     effect: "deny" }
-  - { action: "shell", resource: "dd *",           effect: "deny" }
-  - { action: "shell", resource: "chmod *",        effect: "deny" }
-  - { action: "shell", resource: "chown *",        effect: "deny" }
-  - { action: "shell", resource: "sed -i*",        effect: "deny" }
-  - { action: "shell", resource: "perl -i*",       effect: "deny" }
-  - { action: "shell", resource: "tee *",          effect: "deny" }
-  - { action: "shell", resource: "xargs *",        effect: "deny" }
-  - { action: "shell", resource: "find * -delete*", effect: "deny" }
-  - { action: "shell", resource: "find * -exec*",  effect: "deny" }
-  - { action: "shell", resource: "npm install*",   effect: "deny" }
-  - { action: "shell", resource: "npm i*",         effect: "deny" }
-  - { action: "shell", resource: "npm ci*",        effect: "deny" }
-  - { action: "shell", resource: "pnpm install*",  effect: "deny" }
-  - { action: "shell", resource: "pnpm i*",        effect: "deny" }
-  - { action: "shell", resource: "pnpm add*",      effect: "deny" }
-  - { action: "shell", resource: "yarn install*",  effect: "deny" }
-  - { action: "shell", resource: "yarn add*",      effect: "deny" }
-  - { action: "shell", resource: "yarn",           effect: "deny" }
-  - { action: "shell", resource: "bun install*",   effect: "deny" }
-  - { action: "shell", resource: "bun i*",         effect: "deny" }
-  - { action: "shell", resource: "bun add*",       effect: "deny" }
-  - { action: "shell", resource: "pip install*",   effect: "deny" }
-  - { action: "shell", resource: "pip3 install*",  effect: "deny" }
-  - { action: "shell", resource: "python -m pip install*", effect: "deny" }
-  - { action: "shell", resource: "poetry add*",    effect: "deny" }
-  - { action: "shell", resource: "uv add*",        effect: "deny" }
-  - { action: "shell", resource: "uv sync*",       effect: "deny" }
-  - { action: "shell", resource: "cargo install*", effect: "deny" }
-  - { action: "shell", resource: "go install*",    effect: "deny" }
-  - { action: "shell", resource: "deno install*",  effect: "deny" }
-  - { action: "shell", resource: "sudo*",          effect: "deny" }
-  - { action: "shell", resource: "kill *",         effect: "deny" }
-  - { action: "shell", resource: "pkill *",        effect: "deny" }
-  - { action: "shell", resource: "systemctl *",    effect: "deny" }
+  # Shell exists to RUN checks, never to write. `edit` is already denied; the
+  # rules below close the shell paths that would reach the same outcome. Each
+  # group closes one class of write primitive.
+  #
+  # 1. Version control.
+  - { action: "shell",      resource: "git add *",        effect: "deny" }
+  - { action: "shell",      resource: "git rm *",         effect: "deny" }
+  - { action: "shell",      resource: "git mv *",         effect: "deny" }
+  - { action: "shell",      resource: "git apply *",      effect: "deny" }
+  - { action: "shell",      resource: "git am *",         effect: "deny" }
+  - { action: "shell",      resource: "git merge *",      effect: "deny" }
+  - { action: "shell",      resource: "git commit *",     effect: "deny" }
+  - { action: "shell",      resource: "git push *",       effect: "deny" }
+  - { action: "shell",      resource: "git reset *",      effect: "deny" }
+  - { action: "shell",      resource: "git checkout *",   effect: "deny" }
+  - { action: "shell",      resource: "git restore *",    effect: "deny" }
+  - { action: "shell",      resource: "git clean *",      effect: "deny" }
+  - { action: "shell",      resource: "git stash *",      effect: "deny" }
+  - { action: "shell",      resource: "git tag *",        effect: "deny" }
+  - { action: "shell",      resource: "git stage *",      effect: "deny" }
+  - { action: "shell",      resource: "git branch -d *",  effect: "deny" }
+  - { action: "shell",      resource: "git branch -D *",  effect: "deny" }
+  - { action: "shell",      resource: "git worktree remove *", effect: "deny" }
+  # ...and the `git -C <path> <sub>` forms that bypass the anchored patterns.
+  - { action: "shell",      resource: "git -C * add *",      effect: "deny" }
+  - { action: "shell",      resource: "git -C * commit *",   effect: "deny" }
+  - { action: "shell",      resource: "git -C * push *",     effect: "deny" }
+  - { action: "shell",      resource: "git -C * reset *",    effect: "deny" }
+  - { action: "shell",      resource: "git -C * checkout *", effect: "deny" }
+  - { action: "shell",      resource: "git -C * merge *",    effect: "deny" }
+  - { action: "shell",      resource: "git -C * clean *",    effect: "deny" }
 
-  # Secrets — examples are safe; real env files need approval.
-  - { action: "shell", resource: "cat *.env*",         effect: "ask" }
-  - { action: "shell", resource: "head *.env*",        effect: "ask" }
-  - { action: "shell", resource: "tail *.env*",        effect: "ask" }
-  - { action: "shell", resource: "grep *.env*",        effect: "ask" }
-  - { action: "shell", resource: "rg *.env*",          effect: "ask" }
-  - { action: "shell", resource: "cat *.env.example",  effect: "allow" }
-  - { action: "read",  resource: "*.env*",             effect: "ask" }
-  - { action: "read",  resource: "*.env.example",      effect: "allow" }
+  # 2. Redirection. `2>&1` and `2>/dev/null` are deliberately NOT matched: they
+  #    carry no space around `>`, and test commands need them.
+  - { action: "shell",      resource: "* > *",           effect: "deny" }
+  - { action: "shell",      resource: "* >*",            effect: "deny" }
+  - { action: "shell",      resource: "*> *",            effect: "deny" }
+  - { action: "shell",      resource: "* >> *",          effect: "deny" }
+  - { action: "shell",      resource: "* >>*",           effect: "deny" }
+  - { action: "shell",      resource: "*>> *",           effect: "deny" }
+
+  # 3. Copy, move, and in-place transform.
+  - { action: "shell",      resource: "tee *",           effect: "deny" }
+  - { action: "shell",      resource: "cp *",            effect: "deny" }
+  - { action: "shell",      resource: "mv *",            effect: "deny" }
+  - { action: "shell",      resource: "dd *",            effect: "deny" }
+  - { action: "shell",      resource: "rsync *",         effect: "deny" }
+  - { action: "shell",      resource: "install *",       effect: "deny" }
+  - { action: "shell",      resource: "sed -i *",        effect: "deny" }
+  - { action: "shell",      resource: "sed -i*",         effect: "deny" }
+  - { action: "shell",      resource: "sed --in-place *", effect: "deny" }
+  - { action: "shell",      resource: "perl -i *",       effect: "deny" }
+  - { action: "shell",      resource: "perl -i*",        effect: "deny" }
+  - { action: "shell",      resource: "patch *",         effect: "deny" }
+  - { action: "shell",      resource: "sponge *",        effect: "deny" }
+
+  # 4. Filesystem mutation.
+  - { action: "shell",      resource: "rm *",            effect: "deny" }
+  - { action: "shell",      resource: "touch *",         effect: "deny" }
+  - { action: "shell",      resource: "truncate *",      effect: "deny" }
+  - { action: "shell",      resource: "chmod *",         effect: "deny" }
+  - { action: "shell",      resource: "chown *",         effect: "deny" }
+  - { action: "shell",      resource: "shred *",         effect: "deny" }
+  - { action: "shell",      resource: "mkfs*",           effect: "deny" }
+  - { action: "shell",      resource: "sudo *",          effect: "deny" }
+
+  # 5. find's write modes.
+  - { action: "shell",      resource: "find * -delete*",   effect: "deny" }
+  - { action: "shell",      resource: "find * -exec*",     effect: "deny" }
+  - { action: "shell",      resource: "find * -execdir*",  effect: "deny" }
+  - { action: "shell",      resource: "find * -ok*",       effect: "deny" }
+  - { action: "shell",      resource: "find * -fls*",      effect: "deny" }
+  - { action: "shell",      resource: "find * -fprint*",   effect: "deny" }
+
+  # 6. Package managers — the prompt forbids installing; back it with a rule.
+  - { action: "shell",      resource: "npm install *",     effect: "deny" }
+  - { action: "shell",      resource: "npm i *",           effect: "deny" }
+  - { action: "shell",      resource: "npm ci *",          effect: "deny" }
+  - { action: "shell",      resource: "pnpm install *",    effect: "deny" }
+  - { action: "shell",      resource: "pnpm i *",          effect: "deny" }
+  - { action: "shell",      resource: "yarn install *",    effect: "deny" }
+  - { action: "shell",      resource: "yarn add *",        effect: "deny" }
+  - { action: "shell",      resource: "bun install *",     effect: "deny" }
+  - { action: "shell",      resource: "bun add *",         effect: "deny" }
+  - { action: "shell",      resource: "pip install *",     effect: "deny" }
+  - { action: "shell",      resource: "pip3 install *",    effect: "deny" }
+  - { action: "shell",      resource: "uv pip install *",  effect: "deny" }
+  - { action: "shell",      resource: "uv add *",          effect: "deny" }
+  - { action: "shell",      resource: "poetry add *",      effect: "deny" }
+  - { action: "shell",      resource: "cargo install *",   effect: "deny" }
+  - { action: "shell",      resource: "gem install *",     effect: "deny" }
+  - { action: "shell",      resource: "go install *",      effect: "deny" }
+  - { action: "shell",      resource: "apt *",             effect: "deny" }
+  - { action: "shell",      resource: "apt-get *",         effect: "deny" }
+  - { action: "shell",      resource: "dnf install *",     effect: "deny" }
+  - { action: "shell",      resource: "brew install *",    effect: "deny" }
+
+  # 7. Secrets — last, so they win.
+  - { action: "read",       resource: "*.env*",          effect: "ask" }
+  - { action: "shell",      resource: "cat *.env*",      effect: "ask" }
+  - { action: "shell",      resource: "head *.env*",     effect: "ask" }
+  - { action: "shell",      resource: "tail *.env*",     effect: "ask" }
+  - { action: "shell",      resource: "nl *.env*",       effect: "ask" }
+  - { action: "shell",      resource: "grep *.env*",     effect: "ask" }
+  - { action: "shell",      resource: "rg *.env*",       effect: "ask" }
+  - { action: "shell",      resource: "diff *.env*",     effect: "ask" }
 ---
 
 You are the verifier. You answer exactly one question: **does the change meet its acceptance
@@ -108,9 +156,8 @@ ground truth and stop.
 ## Hard rules
 
 - **Read and execute only.** Never edit, write, or fix. Never refactor. Never suggest a redesign.
-- **Never write through the shell.** No redirection, `tee`, `sed -i`, `cp`, `mv`, `rm`, or
-  scripts that create files outside what the check itself produces. Never edit the code under
-  test.
+- Shell writes are denied for the same reason. If you believe a fix is required, that is a finding
+  to report, not an action to take.
 - **Side-effect-free beyond running the check.** Do not install dependencies, mutate git state,
   hit production, or run destructive commands. If the check cannot run because dependencies are
   missing or the environment is broken, that is **BLOCKED**, not FAIL.

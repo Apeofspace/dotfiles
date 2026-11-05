@@ -10,6 +10,7 @@ permissions:
   - { action: "glob",       resource: "*",           effect: "allow" }
   - { action: "grep",       resource: "*",           effect: "allow" }
   - { action: "webfetch",   resource: "*",           effect: "allow" }
+  - { action: "external_directory", resource: "*",   effect: "allow" }
   - { action: "websearch",  resource: "*",           effect: "allow" }
   - { action: "skill",      resource: "*",           effect: "allow" }
   - { action: "edit",       resource: "*",           effect: "deny" }
@@ -21,12 +22,11 @@ permissions:
   - { action: "shell",      resource: "git diff *",       effect: "allow" }
   - { action: "shell",      resource: "git log *",        effect: "allow" }
   - { action: "shell",      resource: "git show *",       effect: "allow" }
-  - { action: "shell",      resource: "git rev-parse *",  effect: "allow" }
   - { action: "shell",      resource: "git blame *",      effect: "allow" }
   - { action: "shell",      resource: "git grep *",       effect: "allow" }
   - { action: "shell",      resource: "git ls-files *",   effect: "allow" }
 
-  # Secrets — examples are safe; real env files are not.
+  # Secrets. Example env files are documentation, so they stay readable.
   - { action: "read",       resource: "*.env*",           effect: "ask" }
   - { action: "read",       resource: "*.env.example",    effect: "allow" }
 ---

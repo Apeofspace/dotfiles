@@ -1,10 +1,13 @@
 ---
-description: Execute a Markdown plan with builder, verifier, and reviewer subagents
+description: Execute a plan file with hidden builder subagents, a verifier, and a reviewer loop
 agent: orchestrator
 ---
 
-Execute the Markdown plan at $ARGUMENTS.
+Execute the plan at $ARGUMENTS.
 
-Build the task graph, dispatch builders (in parallel only when their files are disjoint), prove
-each batch with the verifier, then review it. Iterate until every task is verified and the review
-is clean. If no plan path is given, ask me which plan to run.
+Work the task graph: dispatch `scout` for facts, `builder` for implementation (parallel only
+where the file sets are disjoint), `verifier` to prove the work, and `reviewer` to judge it.
+Iterate until the plan is verified done. Skip `verifier` and `reviewer` for tasks the plan marks
+trivial.
+
+If no plan path is given, ask me which plan to run.
