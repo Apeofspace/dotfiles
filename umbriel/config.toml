@@ -293,9 +293,8 @@ accel_profile = "flat"
 
 # Scratchpad
 "Mod+Return" = { action = "scratchpad-toggle", repeat = false }
-"Mod+Shift+Return" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
+"Mod+Shift+Return" = { action = "window-toggle-scratchpad", repeat = false }
+# "Mod+Tab" = "scratchpad-focus-next"
 
 # ==============================================================================
 # Layout
