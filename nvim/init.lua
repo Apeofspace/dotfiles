@@ -52,6 +52,7 @@ vim.pack.add({
 
   -- diff
   { src = "https://github.com/esmuellert/codediff.nvim" },
+  { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
   { src = "https://github.com/NeogitOrg/neogit" },
 
   -- markdown
@@ -726,6 +727,38 @@ codediff.setup({ explorer = { view_mode = "tree" } })
 vim.keymap.set("n", "<Leader>gdo", "<cmd>CodeDiff<CR>", { desc = "Current changes" })
 vim.keymap.set("n", "<Leader>gdh", "<cmd>CodeDiff history <CR>", { desc = "Commits history" })
 vim.keymap.set("n", "<Leader>gdf", "<cmd>CodeDiff history %<CR>", { desc = "THIS Files History" })
+
+-- DIFFBANDIT
+require("diffbandit").setup({
+  navigation = {
+    document_keys = { top = "<nop>", bottom = "<nop>" },
+    snap_key = "]s",
+  },
+  git = { panel = { keys = { focus_panel = "<nop>", focus_commit = "<nop>" } } },
+  merge = {
+    result_initial_content = "base",
+    auto_apply_non_conflicting = false,
+    resolve_on_write = true,
+    line_endings = { warn = true, },
+    keys = {
+      next_conflict = "]c",
+      prev_conflict = "[c",
+      accept_local = ">>",
+      accept_remote = "<<",
+      accept_both = "gb",
+      apply_non_conflicting = "gA",
+      focus_panel = "<nop>",
+      snap = "]s",
+      toggle_panel = "gzp", -- slop shit
+      toggle_local = "<nop>",
+      toggle_remote = "<nop>",
+      show_all = "<nop>",
+      close = "q",
+    },
+  },
+  actions = { keys = { toggle_stage = "<C-s>" } }
+}
+)
 
 local neogit = require("neogit")
 neogit.setup({})
