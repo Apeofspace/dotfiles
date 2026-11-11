@@ -25,14 +25,14 @@ files = []
 #
 [general]
 autostart = ["noctalia", "firefox", "kitty", "Telegram"]
-# xwayland = false
+xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
-# xwayland_native_resolution = true
+xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
 # Turn this off to run your own manager, such as xsettingsd.
-# xwayland_xsettings = false
+xwayland_xsettings = true
 # Select the monitor X11 games use as primary, using a connector or monitor identity from `umbriel outputs`.
-# xwayland_primary_output = "DP-1"
+xwayland_primary_output = "DP-7"
 # NVIDIA outputs without explicit synchronization wait for GPU rendering by default.
 # Disable this workaround if it causes stuttering or frame drops.
 # nvidia_sync_workaround = false
@@ -42,14 +42,11 @@ show_cheatsheet = false
 
 # ==============================================================================
 # Environment
-# Make Ghostty the default terminal inside an Umbriel session. KDE keeps its own
-# default terminal. Changes require an Umbriel restart.
-# https://docs.noctalia.dev/umbriel/configuration/#environment
-#
 [environment]
 TERMINAL = "kitty"
-# TERMINAL = "ghostty"
 QT_QPA_PLATFORMTHEME = "kde"
+_JAVA_AWT_WM_NONREPARENTING = "1"
+_JAVA_OPTIONS = "-Dawt.useSystemAAFontSettings=lcd"
 
 # ==============================================================================
 # Lid events
@@ -202,7 +199,7 @@ accel_profile = "flat"
 "Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Tab" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -249,7 +246,7 @@ accel_profile = "flat"
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Shift+M" = { action = "window-toggle-maximize", repeat = false }
 "Mod+R" = "window-cycle-primary-extent"
-"Mod+Shift+R" = "window-cycle-primary-extent-back"
+# "Mod+Shift+R" = "window-cycle-primary-extent-back"
 "Mod+Comma" = "window-consume-left"
 "Mod+Period" = "window-consume-right"
 "Mod+Ctrl+Comma" = "window-consume-from-left"
