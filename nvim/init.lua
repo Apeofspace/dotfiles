@@ -36,7 +36,8 @@ vim.pack.add({
   -- completion
   { src = "https://github.com/rafamadriz/friendly-snippets" },
   { src = "https://github.com/Saghen/blink.cmp",                         version = vim.version.range("*") },
-  { src = "https://github.com/altermo/ultimate-autopair.nvim" },
+  -- { src = "https://github.com/altermo/ultimate-autopair.nvim" },
+  { src = "https://github.com/xzbdmw/clasp.nvim" },
 
   -- mason
   { src = "https://github.com/mason-org/mason.nvim" },
@@ -153,13 +154,12 @@ local clueopts = {
 }
 local surroundopts = {
   mappings = {
-    add = 'Sa',        -- Add surrounding in Normal and Visual modes
-    delete = 'Sd',     -- Delete surrounding
-    find = 'Sf',       -- Find surrounding (to the right)
-    find_left = 'SF',  -- Find surrounding (to the left)
-    highlight = 'Sh',  -- Highlight surrounding
-    replace = 'Sr',    -- Replace surrounding
-
+    add = 'gsa',       -- Add surrounding in Normal and Visual modes
+    delete = 'gsd',    -- Delete surrounding
+    find = 'gsf',      -- Find surrounding (to the right)
+    find_left = 'gsF', -- Find surrounding (to the left)
+    highlight = 'gsh', -- Highlight surrounding
+    replace = 'gsr',   -- Replace surrounding
     suffix_last = 'l', -- Suffix to search with "prev" method
     suffix_next = 'n', -- Suffix to search with "next" method
   },
@@ -176,16 +176,14 @@ local aiopts = {
 }
 local operatoropts = {
   exchange = { prefix = "" },
-  replace = {
-    prefix = 's',
-    -- prefix = '<leader>r',
-    -- reindent_linewise = true, -- Whether to reindent new text to match previous indent
-  },
+  replace = { prefix = 's' },
+  sort = { prefix = 'gS' }
 }
 local commentopts = {
-  options = {
-    ignore_blank_line = true,
-  },
+  options = { ignore_blank_line = true }
+}
+local splitjoinopts = {
+  mappings = { toggle = 'gJ' }
 }
 
 require("mini.icons").setup({})
@@ -197,7 +195,7 @@ require("mini.hipatterns").setup(hipatternsopts)
 require("mini.clue").setup(clueopts)
 require("mini.surround").setup(surroundopts)
 require("mini.comment").setup(commentopts)
-require("mini.splitjoin").setup({}) -- gS to toggle line/column for lists
+require("mini.splitjoin").setup(splitjoinopts)
 -- require("mini.diff").setup({})
 
 vim.keymap.set("n", "<leader>tD", require("mini.diff").toggle_overlay, { desc = "Toggle inline diff" })
@@ -576,17 +574,25 @@ local blinkopts = {
 }
 require("blink.cmp").setup(blinkopts)
 
--- AUTOPAIR
-vim.schedule(function()
-  vim.pack.add({ "https://github.com/altermo/ultimate-autopair.nvim" })
-  require("ultimate-autopair").setup({
-    pair_cmap = false,
-    fastwarp = { -- its WARP not WRAP (ffs smh fr fr wtf ong)
-      map = "<C-l>",
-      rmap = "<C-h>",
-    },
-  })
-end)
+-- -- AUTOPAIR
+-- vim.schedule(function()
+--   vim.pack.add({ "https://github.com/altermo/ultimate-autopair.nvim" })
+--   require("ultimate-autopair").setup({
+--     pair_cmap = false,
+--     fastwarp = { -- its WARP not WRAP (ffs smh fr fr wtf ong)
+--       map = "<C-l>",
+--       rmap = "<C-h>",
+--     },
+--   })
+-- end)
+
+require("clasp").setup({
+  pairs = { ["{"] = "}", ['"'] = '"', ["'"] = "'", ["("] = ")", ["["] = "]", ["<"] = ">" },
+  keep_insert_mode = true, -- If called from insert mode, do not return to normal mode.
+})
+-- these can also work in normal work but wil clash with my other bindings
+vim.keymap.set({ "i" }, "<c-l>", function() require("clasp").wrap('next') end)
+vim.keymap.set({ "i" }, "<c-h>", function() require("clasp").wrap('prev') end)
 
 -- LSP
 require("mason").setup({})
