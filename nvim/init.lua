@@ -18,10 +18,10 @@ vim.pack.add({
 
   -- colorschemes
   { src = "https://github.com/ficcdaf/ashen.nvim" },
-  { src = "https://github.com/ember-theme/nvim",                         name = "ember" },
-  { src = "https://github.com/WeiTing1991/suannhai.nvim" },
-  { src = "https://github.com/sainnhe/everforest" },
-  { src = "https://github.com/rezniqov/soviet.nvim" },
+  -- { src = "https://github.com/ember-theme/nvim",                         name = "ember" },
+  -- { src = "https://github.com/WeiTing1991/suannhai.nvim" },
+  -- { src = "https://github.com/sainnhe/everforest" },
+  -- { src = "https://github.com/rezniqov/soviet.nvim" },
 
   -- must have
   { src = "https://github.com/rmagatti/auto-session" },
