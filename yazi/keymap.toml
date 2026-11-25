@@ -1,0 +1,14 @@
+[[mgr.prepend_keymap]]
+on   = "M"
+run  = "plugin mount"
+desc = "Open mount manager"
+
+[[mgr.prepend_keymap]]
+on   = [ "m", "a" ]
+run  = "linemode size_perm_mtime"
+desc = "Linemode: all (perms, size, mtime)"
+
+[[mgr.prepend_keymap]]
+on   = [ "g", "m" ]
+run  = "cd /run/media"
+desc = "Go to /run/media"
