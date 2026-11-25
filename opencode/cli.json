@@ -28,7 +28,8 @@
   "tabs": {
     "scope": "cwd",
     "mode": "on",
-    "indicators": "status"
+    "indicators": "status",
+    "layout": "vertical"
   },
   "attention": {
     "notifications": true,

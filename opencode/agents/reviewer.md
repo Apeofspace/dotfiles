@@ -1,7 +1,7 @@
 ---
 description: Read-only reviewer that checks changes for correctness, regressions, security, and missing tests
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/glm-5.3
 hidden: true
 steps: 40
 permissions:
