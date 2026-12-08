@@ -18,6 +18,7 @@ vim.pack.add({
 
   -- colorschemes
   { src = "https://github.com/ficcdaf/ashen.nvim" },
+  -- { src = "https://github.com/alibi85/blade-runner.nvim" },
   -- { src = "https://github.com/ember-theme/nvim",                         name = "ember" },
   -- { src = "https://github.com/WeiTing1991/suannhai.nvim" },
   -- { src = "https://github.com/sainnhe/everforest" },
@@ -29,13 +30,13 @@ vim.pack.add({
   { src = "https://github.com/stevearc/oil.nvim" },
   { src = "https://github.com/ibhagwan/fzf-lua" },
   -- { src = "https://github.com/ThePrimeagen/harpoon",                     version = "harpoon2" },
-  { src = "https://github.com/MunsMan/kitty-navigator.nvim" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/stevearc/quicker.nvim" },
+  { src = "https://github.com/MunsMan/kitty-navigator.nvim" },
 
   -- completion
   { src = "https://github.com/rafamadriz/friendly-snippets" },
-  { src = "https://github.com/Saghen/blink.cmp",                         version = vim.version.range("*") },
+  { src = "https://github.com/Saghen/blink.cmp",                  version = vim.version.range("*") },
   -- { src = "https://github.com/altermo/ultimate-autopair.nvim" },
   { src = "https://github.com/xzbdmw/clasp.nvim" },
 
@@ -45,30 +46,26 @@ vim.pack.add({
   { src = "https://github.com/mason-org/mason-lspconfig.nvim" },
 
   -- dap
-  { src = "https://github.com/mfussenegger/nvim-dap" },
-  { src = "https://github.com/igorlfs/nvim-dap-view",                    version = vim.version.range("1.*") },
-  { src = "https://github.com/mfussenegger/nvim-dap-python" },
-  { src = "https://github.com/jedrzejboczar/nvim-dap-cortex-debug" },
-  { src = "https://github.com/Jorenar/nvim-dap-disasm" },
+  -- DAP IS MOVE TO AUCMD BELOW
 
   -- diff
   { src = "https://github.com/esmuellert/codediff.nvim" },
-  { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
   { src = "https://github.com/NeogitOrg/neogit" },
 
   -- markdown
   { src = "https://github.com/yousefhadder/markdown-plus.nvim" },
-  { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+  -- { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+  { src = "https://github.com/etieppo/scaled_markdown.nvim" },
 
   -- misc
   { src = "https://github.com/chrisgrieser/nvim-early-retirement" },
   { src = "https://github.com/Bekaboo/dropbar.nvim" },
-  { src = "https://github.com/0xdeadf1sh/AssemblyForNeovim" },
   { src = "https://github.com/hat0uma/csvview.nvim" },
 
 
   -- dumb shit
   { src = "https://github.com/RedEye-Developers/starfall.nvim" },
+  -- { src = "https://github.com/0xdeadf1sh/AssemblyForNeovim" },
 
   -- langmapper
   { src = "https://github.com/Wansmer/langmapper.nvim" },
@@ -145,7 +142,7 @@ local clueopts = {
     { mode = { 'n', 'v' }, keys = "<Leader>s",  desc = "PICKERS" },
     { mode = { 'n', 'v' }, keys = "<Leader>t",  desc = "Toggles" },
     { mode = { 'n', 'v' }, keys = "<Leader>w",  desc = "doesnt work for some reason" },
-    { mode = { 'n', 'v' }, keys = "<Leader>D",  desc = "DEBUG" },
+    { mode = { 'n', 'v' }, keys = "<Leader>b",  desc = "DEBUG" },
   },
   window = {
     delay = 0,
@@ -310,9 +307,9 @@ require("nvim-treesitter").install(ensure_installed_ts)
 require('tree-pairs').setup()
 
 -- it must be in a group. also this is the only way it works for some reason
-local group = vim.api.nvim_create_augroup("TreesitterSetup", { clear = true })
+local ts_group = vim.api.nvim_create_augroup("TreesitterSetup", { clear = true })
 vim.api.nvim_create_autocmd('FileType', {
-  group = group,
+  group = ts_group,
   desc = "Enable TreeSitter highlighting",
   callback = function(ev)
     local ft = ev.match
@@ -386,7 +383,7 @@ map("n", "<leader>sw", fzf.lsp_live_workspace_symbols, { desc = "Workspace Symbo
 map("n", "<leader>se", fzf.diagnostics_document, { desc = "Diagnostics document" })
 map("n", "<leader>sE", fzf.diagnostics_workspace, { desc = "Diagnostics workspace" })
 map("n", "<leader><leader>", function()
-  fzf.lsp_document_symbols({ winopts = { height = 0.5, width = 0.3, preview = { hidden = "hidden" } } })
+  fzf.lsp_document_symbols({ winopts = { height = 0.5, preview = { hidden = "hidden" } } })
 end, { desc = "LSP Symbols (file)" })
 
 
@@ -462,11 +459,6 @@ end
 
 local function codelens_status()
   local icon = "󰈈"
-  -- for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
-  --   if client:supports_method(vim.lsp.protocol.Methods.textDocument_codeLens) then
-  --     if vim.lsp.codelens.is_enabled() then return icon end
-  --   end
-  -- end
   if vim.lsp.codelens.is_enabled() then return icon end
   return ""
 end
@@ -574,18 +566,6 @@ local blinkopts = {
 }
 require("blink.cmp").setup(blinkopts)
 
--- -- AUTOPAIR
--- vim.schedule(function()
---   vim.pack.add({ "https://github.com/altermo/ultimate-autopair.nvim" })
---   require("ultimate-autopair").setup({
---     pair_cmap = false,
---     fastwarp = { -- its WARP not WRAP (ffs smh fr fr wtf ong)
---       map = "<C-l>",
---       rmap = "<C-h>",
---     },
---   })
--- end)
-
 require("clasp").setup({
   pairs = { ["{"] = "}", ['"'] = '"', ["'"] = "'", ["("] = ")", ["["] = "]", ["<"] = ">" },
   keep_insert_mode = true, -- If called from insert mode, do not return to normal mode.
@@ -692,40 +672,63 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
+-- !!DAP STUFF!!
+local function init_debug()
+  vim.pack.add({
+    { src = "https://github.com/mfussenegger/nvim-dap" },
+    { src = "https://github.com/igorlfs/nvim-dap-view",              version = vim.version.range("1.*") },
+    { src = "https://github.com/mfussenegger/nvim-dap-python" },
+    { src = "https://github.com/jedrzejboczar/nvim-dap-cortex-debug" },
+    { src = "https://github.com/Jorenar/nvim-dap-disasm" },
+  })
 
-vim.keymap.set("n", "<leader>bb", require("dap").toggle_breakpoint, { desc = "Breakpoint toggle" })
-vim.keymap.set("n", "<leader>bc", require("dap").continue, { desc = "Connect/Continue" })
-vim.keymap.set("n", "<leader>bp", require("dap").pause, { desc = "Pause" })
-vim.keymap.set("n", "<leader>bD", require("dap").terminate, { desc = "Terminate session" })
-vim.keymap.set("n", "<leader>bi", require("dap").step_into, { desc = "Step Into" })
-vim.keymap.set("n", "<leader>bo", require("dap").step_over, { desc = "Step Over" })
-vim.keymap.set("n", "<leader>bO", require("dap").step_out, { desc = "Step Out" })
+  local dap = require("dap")
+  local dap_view = require("dap-view")
+  local dap_python = require("dap-python")
+  local dap_cortex_debug = require("dap-cortex-debug")
+  local dap_disasm = require("dap-disasm")
 
-vim.keymap.set("n", "<leader>bt", require("dap-view").toggle, { desc = "Open/Close" })
-vim.keymap.set("n", "<leader>bw", require("dap-view").add_expr, { desc = "WATCH" })
-vim.keymap.set("n", "<leader>bk", require("dap-view").hover, { desc = "Hover" })
-vim.keymap.set("n", "<leader>bv", require("dap-view").virtual_text_toggle, { desc = "Virtual text toggle" })
+  dap_python.setup("uv")
+  dap_cortex_debug.setup()
 
--- Change breakpoint icons
-vim.api.nvim_set_hl(0, 'DapBreak', { fg = '#e51400' })
-vim.api.nvim_set_hl(0, 'DapStop', { fg = '#ffcc00' })
-local breakpoint_icons = vim.g.have_nerd_font
-    and { Breakpoint = '', BreakpointCondition = '', BreakpointRejected = '', LogPoint = '', Stopped = '' }
-    or { Breakpoint = '●', BreakpointCondition = '⊜', BreakpointRejected = '⊘', LogPoint = '◆', Stopped = '⭔' }
-for type, icon in pairs(breakpoint_icons) do
-  local tp = 'Dap' .. type
-  local hl = (type == 'Stopped') and 'DapStop' or 'DapBreak'
-  vim.fn.sign_define(tp, { text = icon, texthl = hl, numhl = hl })
+  dap_view.setup({ winbar = { sections = { "watches", "scopes", "exceptions", "breakpoints", "threads", "repl", "disassembly" }, }, })
+  dap_disasm.setup({})
+
+  -- 3. Set up breakpoint highlights & icons
+  vim.api.nvim_set_hl(0, "DapBreak", { fg = "#e51400" })
+  vim.api.nvim_set_hl(0, "DapStop", { fg = "#ffcc00" })
+  local breakpoint_icons = vim.g.have_nerd_font
+      and { Breakpoint = "", BreakpointCondition = "", BreakpointRejected = "", LogPoint = "", Stopped = "" }
+      or { Breakpoint = "●", BreakpointCondition = "⊜", BreakpointRejected = "⊘", LogPoint = "◆", Stopped = "⭔" }
+  for type, icon in pairs(breakpoint_icons) do
+    local tp = "Dap" .. type
+    local hl = (type == "Stopped") and "DapStop" or "DapBreak"
+    vim.fn.sign_define(tp, { text = icon, texthl = hl, numhl = hl })
+  end
+
+  -- 4. Set up all DAP keymaps & overwrite <leader>bt
+  vim.keymap.set("n", "<leader>bb", dap.toggle_breakpoint, { desc = "Breakpoint toggle" })
+  vim.keymap.set("n", "<leader>bc", dap.continue, { desc = "Connect/Continue" })
+  vim.keymap.set("n", "<leader>bp", dap.pause, { desc = "Pause" })
+  vim.keymap.set("n", "<leader>bD", dap.terminate, { desc = "Terminate session" })
+  vim.keymap.set("n", "<leader>bi", dap.step_into, { desc = "Step Into" })
+  vim.keymap.set("n", "<leader>bo", dap.step_over, { desc = "Step Over" })
+  vim.keymap.set("n", "<leader>bO", dap.step_out, { desc = "Step Out" })
+
+  vim.keymap.set("n", "<leader>bt", dap_view.toggle, { desc = "Open/Close" })
+  vim.keymap.set("n", "<leader>bw", dap_view.add_expr, { desc = "WATCH" })
+  vim.keymap.set("n", "<leader>bk", dap_view.hover, { desc = "Hover" })
+  vim.keymap.set("n", "<leader>bv", dap_view.virtual_text_toggle, { desc = "Virtual text toggle" })
+
+
+  vim.keymap.del("n", "<leader>b") -- delete the ol' keymap
+  dap_view.open() -- OPEN IMMIDIATELY
 end
 
-require("dap-python").setup("uv")
-require('dap-cortex-debug').setup()
+vim.keymap.set("n", "<leader>b", init_debug, { desc = "--START DEBUG--" })
 
-require("dap-view").setup({ winbar = { sections = { "watches", "scopes", "exceptions", "breakpoints", "threads", "repl", "disassembly", }, } })
-require("dap-disasm").setup({})
-
--- MISC / asm
-require("asm").setup() -- i already have dap-disasm though lmao
+-- -- MISC / asm
+-- require("asm").setup() -- i already have dap-disasm though lmao
 
 -- DIFF / GIT
 local codediff = require("codediff")
@@ -734,50 +737,20 @@ vim.keymap.set("n", "<Leader>gdo", "<cmd>CodeDiff<CR>", { desc = "Current change
 vim.keymap.set("n", "<Leader>gdh", "<cmd>CodeDiff history <CR>", { desc = "Commits history" })
 vim.keymap.set("n", "<Leader>gdf", "<cmd>CodeDiff history %<CR>", { desc = "THIS Files History" })
 
--- DIFFBANDIT
-require("diffbandit").setup({
-  navigation = {
-    document_keys = { top = "<nop>", bottom = "<nop>" },
-    snap_key = "]s",
-  },
-  git = { panel = { keys = { focus_panel = "<nop>", focus_commit = "<nop>" } } },
-  merge = {
-    result_initial_content = "base",
-    auto_apply_non_conflicting = false,
-    resolve_on_write = true,
-    line_endings = { warn = true, },
-    keys = {
-      next_conflict = "]c",
-      prev_conflict = "[c",
-      accept_local = ">>",
-      accept_remote = "<<",
-      accept_both = "gb",
-      apply_non_conflicting = "gA",
-      focus_panel = "<nop>",
-      snap = "]s",
-      toggle_panel = "gzp", -- slop shit
-      toggle_local = "<nop>",
-      toggle_remote = "<nop>",
-      show_all = "<nop>",
-      close = "q",
-    },
-  },
-  actions = { keys = { toggle_stage = "<C-s>" } }
-}
-)
-
 local neogit = require("neogit")
 neogit.setup({})
 vim.keymap.set("n", "<leader>gg", neogit.open, { desc = "NEOGIT" })
 
 
 -- MARKDOWN / render-markdown
-require("render-markdown").setup({
-  restart_highlighter = false,
-  completions = { lsp = { enabled = true } },
-  bullet = { left_pad = 1, right_pad = 1, icons = { '◆', '◇' } },
-  file_types = { "markdown", "codecompanion" },
-})
+-- require("render-markdown").setup({
+--   restart_highlighter = false,
+--   completions = { lsp = { enabled = true } },
+--   bullet = { left_pad = 1, right_pad = 1, icons = { '◆', '◇' } },
+--   file_types = { "markdown", "codecompanion" },
+-- })
+
+-- require('scaled_markdown').setup({})
 
 -- MISC / early retirement
 require("early-retirement").setup({})
