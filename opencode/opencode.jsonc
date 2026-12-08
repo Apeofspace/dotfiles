@@ -24,23 +24,5 @@
         { "action": "subagent", "resource": "verifier", "effect": "deny" }
       ]
     }
-  },
-  "providers": {
-    "opencode": {
-      "models": {
-        "deepseek-v4.1-flash-free": {
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          }
-        },
-        "glm-5.3-flash-free": {
-          "limit": {
-            "context": 1048576,
-            "output": 384000
-          }
-        }
-      }
-    }
   }
 }
