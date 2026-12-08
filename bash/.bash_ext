@@ -47,3 +47,6 @@ alias ll='ls -la'
 
 # force all games to run on wayland (may break steam overlay)
 export PROTON_ENABLE_WAYLAND=1
+
+# bold bash prompt
+PS1='\[\e[1m\][\u@\h \W]\$\[\e[0m\] '
