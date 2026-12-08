@@ -243,7 +243,7 @@ accel_profile = "flat"
 # Window state and layout
 "Mod+T" = { action = "window-toggle-floating", repeat = false }
 # "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+# "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Ctrl+M" = { action = "window-toggle-fullscreen", repeat = false }
@@ -315,6 +315,7 @@ extent_presets = [0.2, 0.5, 0.8]
 
 [layout.scrolling]
 default_extent_fraction = 0.5
+center_underfull_strip = false
 # Center the window picked in the overview, as column-center would.
 # center_on_overview_select = true
 
@@ -371,16 +372,12 @@ default_position = { x = 0, y = 0, anchor = "bottom_right" }
 default_focused = false
 default_pinned = true
 
-# AmneziaVPN autostarts at login; keep it hidden in the default scratchpad until toggled.
 [[window_rule]]
-match.app_id = "^AmneziaVPN$"
+match.app_id = "^Hiddify$"
 default_scratchpad = "default"
+match.at_startup = true
+default_floating = true
 
-# Autostart layout: Firefox on workspace 1 (left) and kitty on workspace 6
-# (right), both maximized to the edges. match.at_startup limits these rules to
-# windows opened in the first 60 seconds after the session starts, so later
-# windows (for example a kitty from Ctrl+Alt+T) open normally on the current
-# workspace.
 [[window_rule]]
 match.app_id = "^firefox$"
 match.at_startup = true
@@ -393,7 +390,6 @@ match.at_startup = true
 default_workspace = "6"
 default_maximize = true
 
-# Telegram autostarts hidden in the default scratchpad.
 [[window_rule]]
 match.app_id = "^org.telegram.desktop$"
 match.at_startup = true
