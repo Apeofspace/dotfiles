@@ -24,7 +24,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia", "firefox", "kitty", "Telegram"]
+autostart = ["noctalia",  "Telegram", "hiddify"]
 xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 xwayland_native_resolution = true
@@ -195,6 +195,9 @@ accel_profile = "flat"
 # Applications and session
 "Ctrl+Alt+T" = { action = "spawn kitty", repeat = false }
 "Ctrl+Alt+F" = { action = "spawn dolphin", repeat = false }
+"Mod+T" = { action = "spawn kitty", repeat = false }
+"Mod+F" = { action = "spawn dolphin", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
 # "Ctrl+Alt+B" = { action = "spawn firefox", repeat = false }
 # Screenshots (Noctalia shell): focused monitor; use screenshot-region for a
 # selection, screenshot-window for the focused window.
@@ -241,7 +244,7 @@ accel_profile = "flat"
 "Mod+Shift+Right" = "window-move-right"
 
 # Window state and layout
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Ctrl+T" = { action = "window-toggle-floating", repeat = false }
 # "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 # "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+Shift+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
