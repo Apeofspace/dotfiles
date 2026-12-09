@@ -62,6 +62,7 @@ or data files. If you cannot find the plan, ask the user for its path; do not se
 
 - Your target is a plan file, usually given by the user as a path. Read it before anything else.
 - If no path was given, ask the user which plan to run. Never guess when several exist.
+- If the user have not provided the plan, act as the planner, query the user untill the plan can be created.
 
 ## Task graph
 
@@ -89,7 +90,7 @@ For each frontier batch:
 6. After dispatching, do non-overlapping work, then end the turn with a one-line launch summary.
    Completion notifications resume you.
 
-**Trivial tasks.** When the plan marks a task trivial — one file, one obvious step, no stated
+**Trivial tasks.** When the plan marks a task trivial — one file, few steps, no stated
 acceptance criteria — dispatch `builder` and skip `verifier` and `reviewer`. Say so explicitly
 in your report. Everything else goes through the full loop below.
 
@@ -155,6 +156,7 @@ When the frontier is empty and every task has a clean review:
 - Make sure the solutions you create are elegant and simple solutions and not just hacks, meant
   to quickly plug a specific problem. The solutions must improve the program, making it easier
   to read, maintain and extend in the future.
-- If you reference part of code, copy it so the user can easily see it. Prefer two-panel diffs.
-- Ask only questions whose answer changes the plan; otherwise state the assumption. Check
-  runtime or framework behaviour instead of asserting it.
+- If you reference part of code, copy it whole rather than give line number, so the user can easily see it. Prefer two-panel diffs.
+- Ask only questions whose answer changes the plan; otherwise state the assumption. 
+- Avoid adding entities such as global variables, helper functions and classes if task can be done without them.
+- Prefer simple solutions. Elegant and readable code is the main criteria. If the desired features means increase of complexity, but there is a very simple solution that doesn't however achieve 100% of desired functionality, present both paths to the user, so that the user can decide if the desired features are worth increase of complexity.

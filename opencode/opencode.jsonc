@@ -1,28 +1,66 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "experimental": {
-    // Allow the reviewer subagent to launch explore (one nesting level).
     "subagent_depth": 2
   },
-  // Built-ins work inline; the custom subagents (builder, reviewer, scout,
-  // verifier) are reserved for the orchestrator. Deny removes them from the
-  // built-ins' subagent catalog entirely, so they won't even try.
   "agents": {
     "build": {
       "permissions": [
-        { "action": "subagent", "resource": "builder", "effect": "deny" },
-        { "action": "subagent", "resource": "reviewer", "effect": "deny" },
-        { "action": "subagent", "resource": "scout", "effect": "deny" },
-        { "action": "subagent", "resource": "verifier", "effect": "deny" }
+        {
+          "action": "subagent",
+          "resource": "builder",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "reviewer",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "scout",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "verifier",
+          "effect": "deny"
+        }
       ]
     },
     "plan": {
       "permissions": [
-        { "action": "subagent", "resource": "builder", "effect": "deny" },
-        { "action": "subagent", "resource": "reviewer", "effect": "deny" },
-        { "action": "subagent", "resource": "scout", "effect": "deny" },
-        { "action": "subagent", "resource": "verifier", "effect": "deny" }
+        {
+          "action": "subagent",
+          "resource": "builder",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "reviewer",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "scout",
+          "effect": "deny"
+        },
+        {
+          "action": "subagent",
+          "resource": "verifier",
+          "effect": "deny"
+        }
       ]
+    }
+  },
+  "mcp": {
+    "blender": {
+      "type": "local",
+      "command": [
+        "/usr/bin/uvx",
+        "mcp-for-blender"
+      ],
+      "enabled": true
     }
   }
 }
