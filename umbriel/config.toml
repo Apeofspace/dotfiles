@@ -24,7 +24,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia",  "Telegram", "hiddify"]
+autostart = ["noctalia",  "Telegram"]
 xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 xwayland_native_resolution = true
@@ -376,16 +376,18 @@ default_focused = false
 default_pinned = true
 
 [[window_rule]]
-match.app_id = "^Hiddify$"
-default_scratchpad = "default"
-match.at_startup = true
-default_floating = true
+match.app_id = "^firefox$"
+match.is_alone = true
+# match.at_startup = true
+# default_workspace = "1"
+default_maximize = true
 
 [[window_rule]]
 match.app_id = "^firefox$"
 match.at_startup = true
 default_workspace = "1"
 default_maximize = true
+
 
 [[window_rule]]
 match.app_id = "^kitty$"
@@ -394,9 +396,22 @@ default_workspace = "6"
 default_maximize = true
 
 [[window_rule]]
+match.app_id = "^kitty$"
+match.is_alone = true
+default_maximize = true
+
+[[window_rule]]
 match.app_id = "^org.telegram.desktop$"
 match.at_startup = true
 default_scratchpad = "default"
+
+[[window_rule]]
+match.app_id = "^app.hiddify.com$"
+default_scratchpad = "default"
+# match.at_startup = true
+default_floating = true
+default_floating_size = { width = 0.2, height = 0.5 }
+default_position = { x = 32, y = 32, anchor = "top_right" }
 
 # Keep game menus inside their window; a focus or workspace keybind releases the pointer.
 # [[window_rule]]
