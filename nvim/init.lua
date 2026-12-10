@@ -13,8 +13,6 @@ vim.pack.add({
   { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
   { src = "https://github.com/yorickpeterse/nvim-tree-pairs" },
   { src = 'https://github.com/nvim-mini/mini.nvim' },
-  { src = "https://github.com/nvim-lua/plenary.nvim" },
-  { src = "https://github.com/MunifTanjim/nui.nvim" },
 
   -- colorschemes
   { src = "https://github.com/ficcdaf/ashen.nvim" },
@@ -29,7 +27,6 @@ vim.pack.add({
   { src = "https://github.com/karb94/neoscroll.nvim" },
   { src = "https://github.com/stevearc/oil.nvim" },
   { src = "https://github.com/ibhagwan/fzf-lua" },
-  -- { src = "https://github.com/ThePrimeagen/harpoon",                     version = "harpoon2" },
   { src = "https://github.com/nvim-lualine/lualine.nvim" },
   { src = "https://github.com/stevearc/quicker.nvim" },
   { src = "https://github.com/MunsMan/kitty-navigator.nvim" },
@@ -255,7 +252,9 @@ vim.opt.winborder = "rounded" -- borders for completion and hover
 
 ashen.setup(ashen_opts)
 vim.cmd.colorscheme("ashen")
+pcall(function() vim.api.nvim_del_augroup_by_name("ashen_highlight_yank") end) -- delete deprecated and useless aucmd that ashen uses
 
+-- this here to make sure that lualine BG is the same as theme BG. run this after colorscheme
 local lualine_base_theme
 local function sync_theme_bg()
   local bg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
@@ -265,6 +264,7 @@ local function sync_theme_bg()
       local hl = vim.api.nvim_get_hl(0, { name = group, link = false })
       if hl.bg then
         hl.bg = nil
+        -- useless error here because I request by name and get singular highlight as per function docstring
         vim.api.nvim_set_hl(0, group, hl)
       end
     end
@@ -394,36 +394,6 @@ require("oil").setup({
   keymaps = { ["q"] = { "actions.close", mode = "n" }, },
 })
 vim.keymap.set("n", "<leader>oi", function() require("oil").open() end, { desc = "[O]il" })
-
-
--- -- HARPOON
--- vim.schedule(function()
---   vim.pack.add({
---     { src = "https://github.com/nvim-lua/plenary.nvim" },
---     { src = "https://github.com/ThePrimeagen/harpoon", version = "harpoon2" }
---   })
---   local harpoon = require("harpoon")
---   harpoon:setup()
-
---   vim.keymap.set("n", "<leader>hh", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end,
---     { desc = "Harpoon list" })
---   vim.keymap.set("n", "<leader>ha", function() harpoon:list():add() end, { desc = "Harpoon add" })
---   vim.keymap.set("n", "<M-a>", function() harpoon:list():select(1) end, { desc = "Harpoon 1" })
---   vim.keymap.set("n", "<M-s>", function() harpoon:list():select(2) end, { desc = "Harpoon 2" })
---   vim.keymap.set("n", "<M-d>", function() harpoon:list():select(3) end, { desc = "Harpoon 3" })
---   vim.keymap.set("n", "<M-f>", function() harpoon:list():select(4) end, { desc = "Harpoon 4" })
---   vim.keymap.set("n", "<M-g>", function() harpoon:list():select(5) end, { desc = "Harpoon 5" })
-
---   vim.api.nvim_create_autocmd("FileType", {
---     pattern = { "harpoon" },
---     callback = function()
---       for i = 1, 9 do
---         vim.keymap.set("n", tostring(i), function() harpoon:list():select(i) end, { buffer = true })
---       end
---     end,
---   })
--- end)
-
 
 -- KITTY-NAV INTEGRATION
 require("kitty-navigator").setup({ keybindings = {} })
@@ -667,7 +637,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
         end,
       })
     end
-    vim.opt_local.fo:remove({ "r", "o" }) -- make comments not continue on newline
+    vim.opt_local.fo:remove("r") -- make comments not continue on newline
+    vim.opt_local.fo:remove("o") -- make comments not continue on newline
     -- this is here because some LSPs overwrite it
   end,
 })
@@ -722,7 +693,7 @@ local function init_debug()
 
 
   vim.keymap.del("n", "<leader>b") -- delete the ol' keymap
-  dap_view.open() -- OPEN IMMIDIATELY
+  dap_view.open()                  -- OPEN IMMIDIATELY
 end
 
 vim.keymap.set("n", "<leader>b", init_debug, { desc = "--START DEBUG--" })

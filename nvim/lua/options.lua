@@ -50,7 +50,7 @@ vim.diagnostic.config({
 -- highlight briefly when yanking
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.on_yank({ timeout = 100 })
+    vim.hl.hl_op({ higroup = 'Visual', timeout = 100 })
   end,
 })
 
