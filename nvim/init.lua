@@ -52,11 +52,10 @@ vim.pack.add({
   -- markdown
   { src = "https://github.com/yousefhadder/markdown-plus.nvim" },
   -- { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
-  { src = "https://github.com/etieppo/scaled_markdown.nvim" },
 
   -- misc
   { src = "https://github.com/chrisgrieser/nvim-early-retirement" },
-  { src = "https://github.com/Bekaboo/dropbar.nvim" },
+  -- { src = "https://github.com/Bekaboo/dropbar.nvim" },
   { src = "https://github.com/hat0uma/csvview.nvim" },
 
 
@@ -706,17 +705,15 @@ vim.keymap.set("n", "<leader>gg", neogit.open, { desc = "NEOGIT" })
 --   file_types = { "markdown", "codecompanion" },
 -- })
 
--- require('scaled_markdown').setup({})
-
 -- MISC / early retirement
 require("early-retirement").setup({})
 
--- MISC / dropbar
-vim.api.nvim_set_hl(0, "WinBar", { bg = nil })
-vim.api.nvim_set_hl(0, "WinBarNC", { bg = nil })
-require("dropbar").setup({})
-local dropbar_api = require('dropbar.api')
-vim.keymap.set('n', '<Leader>;', dropbar_api.pick, { desc = 'Pick symbols in winbar' })
+-- -- MISC / dropbar
+-- vim.api.nvim_set_hl(0, "WinBar", { bg = nil })
+-- vim.api.nvim_set_hl(0, "WinBarNC", { bg = nil })
+-- require("dropbar").setup({})
+-- local dropbar_api = require('dropbar.api')
+-- vim.keymap.set('n', '<Leader>;', dropbar_api.pick, { desc = 'Pick symbols in winbar' })
 
 -- MISC / CSV
 local csv_group = vim.api.nvim_create_augroup("CSVGroup", { clear = true })
