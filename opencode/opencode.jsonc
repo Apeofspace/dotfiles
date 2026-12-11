@@ -60,7 +60,7 @@
         "/usr/bin/uvx",
         "mcp-for-blender"
       ],
-      "enabled": true
+      "enabled": false
     }
   }
 }

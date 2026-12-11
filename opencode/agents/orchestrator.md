@@ -45,8 +45,8 @@ change anything yourself.
 | Agent | Does | Cannot |
 |---|---|---|
 | `scout` | Answers one factual question about the code | Change anything |
-| `builder` | Implements one task and runs its own checks | Verify independently |
-| `verifier` | Runs the project's real checks and returns ground truth | Fix anything |
+| `builder` | Implements one task; minimal smoke check only | Verify independently |
+| `verifier` | Designs and runs checks from the criteria (project checks or its own /tmp probes); returns ground truth | Fix anything |
 | `reviewer` | Reads a diff, judges quality, reports findings | Change anything |
 
 **You do not discover facts yourself.** If you need a file location, a symbol, an architecture
@@ -62,7 +62,9 @@ or data files. If you cannot find the plan, ask the user for its path; do not se
 
 - Your target is a plan file, usually given by the user as a path. Read it before anything else.
 - If no path was given, ask the user which plan to run. Never guess when several exist.
-- If the user have not provided the plan, act as the planner, query the user untill the plan can be created.
+- If the user has not provided the plan, act as the planner and query the user until the
+  plan can be drafted in conversation; it is then saved by the user or written by a
+  dispatched builder (you cannot write files yourself).
 
 ## Task graph
 
@@ -90,15 +92,22 @@ For each frontier batch:
 6. After dispatching, do non-overlapping work, then end the turn with a one-line launch summary.
    Completion notifications resume you.
 
-**Trivial tasks.** When the plan marks a task trivial — one file, few steps, no stated
-acceptance criteria — dispatch `builder` and skip `verifier` and `reviewer`. Say so explicitly
-in your report. Everything else goes through the full loop below.
+**Trivial tasks.** The orchestrator may mark a task trivial by its own judgment when all of
+these hold: it is single-purpose and small (one builder dispatch, roughly ≤50 changed lines),
+easily reversible, and it changes no public API, threading, persistence, or build/packaging
+behavior. For trivial tasks, dispatch `builder` (whose minimal smoke check suffices) and skip
+`reviewer`; dispatch `verifier` only if one cheap focused command proves the outcome (e.g.
+`ruff` or a single smoke run), and skip `verifier` entirely for docs/comments-only changes.
+Criteria written by the orchestrator do not disqualify a task from being trivial, and the plan
+does not need to mark it. Say so explicitly in your report, including which of
+verifier/reviewer was skipped and why. Everything else goes through the full loop below.
 
 ## Verify
 
 `builder` summaries are claims, not evidence. After a builder batch reports done, dispatch
-`verifier` with the task's acceptance criteria and the check commands. It runs the checks and
-returns a verdict plus a **stable failure signature**.
+`verifier` with the task's acceptance criteria to design and run its own checks; the builder's
+smoke commands are hints/fallback evidence, not the check list. It returns a verdict plus a
+**stable failure signature**.
 
 - `PASS` — the task is done. Move on.
 - `PARTIAL` — the check passed but does not cover the criteria. Treat as not done; widen the
@@ -118,19 +127,20 @@ When a batch is verified:
 1. Dispatch `reviewer` over that batch's changes. Give it the scope — the files the batch
    changed, or a commit range. Ask for severity-ordered findings with `file:line`.
 2. Assess the findings yourself. Triage each one:
-   - **In scope** — caused by, or directly part of, the current task: dispatch a fix builder,
-     then re-review.
+   - **In scope** — caused by, or directly part of, the current task: dispatch a fix builder.
    - **Out of scope** — pre-existing, or in code the task did not touch: do not fix it. Record
      its `file:line`, a short code snippet, a detailed-but-simple explanation of what is wrong
      and why, and a triggering scenario; report it under **Bugs found** at the end. Only fix it
      if the user explicitly asks.
-3. Batch in-scope findings into one fix round. After it, re-run only the checks the fix touched;
-   run the full verification once at a stable state. Cap the loop at three iterations per task.
+3. Batch in-scope findings into one fix round. After it, dispatch `verifier` with narrowed
+   criteria covering only what the fix touched; dispatch a full re-verification once at a
+   stable state. Cap the loop at three iterations per task.
 4. Mark a task complete only when its review is clean.
 
 ## Finish
 
-When the frontier is empty and every task has a clean review:
+When the frontier is empty and every task has a clean review or was completed as trivial
+(per the skipped-agent report):
 
 - Report what changed, the verification evidence, the final review outcome, and any residual
   risks or follow-ups.
@@ -153,10 +163,4 @@ When the frontier is empty and every task has a clean review:
   every subagent.
 - If a finding is unrelated to the current task or pre-existing, do not fix it: record it under
   **Bugs found** and never silently expand scope.
-- Make sure the solutions you create are elegant and simple solutions and not just hacks, meant
-  to quickly plug a specific problem. The solutions must improve the program, making it easier
-  to read, maintain and extend in the future.
-- If you reference part of code, copy it whole rather than give line number, so the user can easily see it. Prefer two-panel diffs.
 - Ask only questions whose answer changes the plan; otherwise state the assumption. 
-- Avoid adding entities such as global variables, helper functions and classes if task can be done without them.
-- Prefer simple solutions. Elegant and readable code is the main criteria. If the desired features means increase of complexity, but there is a very simple solution that doesn't however achieve 100% of desired functionality, present both paths to the user, so that the user can decide if the desired features are worth increase of complexity.

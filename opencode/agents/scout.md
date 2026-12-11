@@ -1,7 +1,8 @@
 ---
 description: Read-only fact-finder that answers one specific question about the code with file:line evidence; cannot change anything
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
+# model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/muse-ember-1.1-free#high
 hidden: true
 steps: 30
 permissions:
@@ -25,6 +26,21 @@ permissions:
   - { action: "shell",      resource: "git blame *",      effect: "allow" }
   - { action: "shell",      resource: "git grep *",       effect: "allow" }
   - { action: "shell",      resource: "git ls-files *",   effect: "allow" }
+
+  # The allowlist above is a prefix glob over the raw command string, so these
+  # close the write paths it would otherwise permit. Last match wins.
+  - { action: "shell",      resource: "* > *",           effect: "deny" }
+  - { action: "shell",      resource: "* >*",            effect: "deny" }
+  - { action: "shell",      resource: "*> *",            effect: "deny" }
+  - { action: "shell",      resource: "* >> *",          effect: "deny" }
+  - { action: "shell",      resource: "* >>*",           effect: "deny" }
+  - { action: "shell",      resource: "*>> *",           effect: "deny" }
+  - { action: "shell",      resource: "find * -delete*",   effect: "deny" }
+  - { action: "shell",      resource: "find * -exec*",     effect: "deny" }
+  - { action: "shell",      resource: "find * -execdir*",  effect: "deny" }
+  - { action: "shell",      resource: "find * -ok*",       effect: "deny" }
+  - { action: "shell",      resource: "find * -fls*",      effect: "deny" }
+  - { action: "shell",      resource: "find * -fprint*",   effect: "deny" }
 
   # Secrets. Example env files are documentation, so they stay readable.
   - { action: "read",       resource: "*.env*",           effect: "ask" }
