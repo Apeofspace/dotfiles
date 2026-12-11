@@ -190,7 +190,6 @@ require("mini.clue").setup(clueopts)
 require("mini.surround").setup(surroundopts)
 require("mini.comment").setup(commentopts)
 require("mini.splitjoin").setup(splitjoinopts)
--- require("mini.diff").setup({})
 
 vim.keymap.set("n", "<leader>tD", require("mini.diff").toggle_overlay, { desc = "Toggle inline diff" })
 require("mini.icons").mock_nvim_web_devicons()
@@ -203,7 +202,6 @@ local ashen_opts = {
   colors = { background = "#1d1f21", blue = colors["orange_blaze"], g_0 = "#f0f0f0", g_10 = "#1d1d1c" },
   style_presets = { italic_comments = true },
   transparent = true,
-  -- transparent = false,
   hl = {
     merge_override = {
       ["@constant"] = { "orange_smolder" },
@@ -213,7 +211,6 @@ local ashen_opts = {
       ["@function.method.call"] = { "g_0", { bold = true } },
       ["@string"] = { "green_light" },
       ["@operator"] = { "red_ember" },
-      -- ["@operator"] = { "g_6" },
       ["@type"] = { "g_6" },
       ["@keyword.modifier"] = { "g_2" },
       ["@lsp.type.namespace"] = {},
@@ -222,20 +219,9 @@ local ashen_opts = {
       ["WinSeparator"] = { "grey" },
       ["@punctuation.delimiter"] = { "g_5" },
       ["LineNr"] = { "#3d3d3d" },
-      -- ["@markup.raw"] = { "bg0" },
       ["@markup.list"] = { "orange_smolder" },
       ["@markup.list.checked"] = { "green_light" },
       ["@markup.list.unchecked"] = { "orange_smolder" },
-      -- MiniDiff integration
-      -- ["MiniDiffSignAdd"] = { fg = colors["olive_blaze"], bg = "#1d2f1e" },
-      -- ["MiniDiffSignChange"] = { fg = colors["gold_glare"], bg = "#302a1c" },
-      -- ["MiniDiffSignDelete"] = { fg = colors["rose_cinder"], bg = "#2f1d1d" },
-      -- ["MiniDiffOverAdd"] = { fg = colors["olive_blaze"] },
-      -- ["MiniDiffOverChange"] = { fg = colors["gold_glare"] },
-      -- ["MiniDiffOverChangeBuf"] = { fg = colors["fg"] },
-      -- ["MiniDiffOverContext"] = { fg = colors["base6"] },
-      -- ["MiniDiffOverContextBuf"] = { fg = colors["fg"] },
-      -- ["MiniDiffOverDelete"] = { fg = colors["rose_cinder"] },
     },
     link = {
       ["@boolean"] = "@constant",
@@ -249,7 +235,6 @@ local ashen_opts = {
   },
 }
 vim.opt.winborder = "rounded" -- borders for completion and hover
-
 ashen.setup(ashen_opts)
 vim.cmd.colorscheme("ashen")
 pcall(function() vim.api.nvim_del_augroup_by_name("ashen_highlight_yank") end) -- delete deprecated and useless aucmd that ashen uses

@@ -31,7 +31,13 @@ vim.opt.updatetime = 60 -- this both for swapfile (which is disabled) and Cursor
 vim.opt.inccommand = "split" -- preview replace changes on a split
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-vim.keymap.set("n", "<Esc>", "<CMD>nohlsearch<CR>") -- reset hl with esc
+-- vim.keymap.set("n", "<Esc>", "<CMD>nohlsearch<CR>") -- reset hl with esc
+-- remove HL and also remove multicursors
+vim.keymap.set("n", "<Esc>", function()
+  vim.cmd("nohlsearch")
+  local mc_ns = vim.api.nvim_create_namespace('nvim.multicursor')
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end)
 
 vim.opt.signcolumn = "yes"
 vim.opt.splitright = true
@@ -110,8 +116,8 @@ vim.keymap.set({ "n", "v", "x" }, "S", "<nop>") -- use it for something else ins
 -- remapping q works different from other keymaps. because q: nonremapped doesnt wait for : input
 -- if you remap however it starts waiting which is annoying
 
-vim.keymap.set({ "n", "v", "x" }, "q", "<nop>")                 -- macro on Q
-vim.keymap.set({ "n", "v", "x" }, "Q", "q", { noremap = true }) -- macro on Q
+vim.keymap.set({ "n", "v", "x" }, "q", "<nop>") -- macro on Q
+-- vim.keymap.set({ "n", "v", "x" }, "Q", "q", { noremap = true }) -- macro on Q
 
 -- better movement in wrapped text
 vim.keymap.set("n", "j", function()
