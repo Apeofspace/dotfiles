@@ -1,7 +1,7 @@
 ---
 description: Read-only reviewer that checks changes for correctness, regressions, security, and missing tests
 mode: subagent
-model: opencode-go/glm-5.3
+model: opencode-go/glm-5.3-flash
 hidden: true
 steps: 40
 permissions:

@@ -264,6 +264,7 @@ accel_profile = "flat"
 # "Mod+WheelUp" = "window-focus-left"
 # "Mod+WheelDown" = "window-focus-right"
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 
 # Workspaces
 # Move the whole workspace, retaining its name, layout, and windows.
