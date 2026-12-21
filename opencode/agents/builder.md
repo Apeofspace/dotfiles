@@ -89,6 +89,8 @@ or timers. Call tools only through the exact catalog paths advertised to you
    design. For tests, use temporary paths; never read or
    write real user data or configuration.
 5. Report evidence, not assurances.
+6. Prefer general solutions that eliminate the whole class of bugs, don't make special case fixes.
+7. For new functionality, prefer general solutions that will allow easily expanding the functionality later.
 
 ## Do not
 

@@ -11,3 +11,4 @@
 - Make sure the solutions you create are elegant and simple solutions and not just hacks, meant
   to quickly plug a specific problem. The solutions must improve the program, making it easier
   to read, maintain and extend in the future.
+- Avoid having multiple sources of truth in code.

@@ -2,7 +2,7 @@
 description: Answers questions; no access to this PC without approval, no edits, no shell
 mode: primary
 hidden: true
-model: opencode-go/muse-spark-1.3-contributor#high
+model: opencode-go/muse-ember-1.1#max
 steps: 20
 permissions:
   # Start from zero.
