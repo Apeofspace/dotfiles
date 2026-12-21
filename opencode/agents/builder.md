@@ -1,7 +1,7 @@
 ---
 description: Implements one specific task from a plan, runs a minimal smoke check, and reports evidence
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#high
+model: opencode-go/deepseek-v4.1-flash#max
 # model: opencode-go/muse-ember-1.1-free#max
 hidden: true
 steps: 60

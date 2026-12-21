@@ -1,8 +1,8 @@
 ---
 description: Read-only fact-finder that answers one specific question about the code with file:line evidence; cannot change anything
 mode: subagent
-# model: opencode-go/deepseek-v4.1-flash
-model: opencode-go/muse-ember-1.1-free#high
+# model: opencode-go/deepseek-v4.1-flash#high
+model: opencode-go/muse-ember-1.1#high
 hidden: true
 steps: 30
 permissions:

@@ -1,7 +1,7 @@
 ---
 description: Designs and runs checks from the criteria against a change and reports PASS/PARTIAL/FAIL/BLOCKED with a stable failure signature; cannot fix anything
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash
+model: opencode-go/deepseek-v4.1-flash#max
 hidden: true
 steps: 50
 permissions:
