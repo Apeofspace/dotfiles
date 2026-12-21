@@ -102,6 +102,8 @@ or timers. Call tools only through the exact catalog paths advertised to you
 - Do not ask questions; if the task is genuinely blocked, stop and state exactly what is missing.
 - If you genuinely need a recursive delete or a branch operation, stop and say so in your report
   rather than working around the denial.
+- Introduce helper functions if they are only called in one or two places.
+- Introduce helper classes the solution can just as easily be done inline.
 
 ## Your test run is a claim, not proof
 

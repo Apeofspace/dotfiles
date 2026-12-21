@@ -136,12 +136,15 @@ logic — and vice versa.
 - Does it follow existing patterns and conventions?
 - Are there established abstractions it should use but doesn't?
 - Excessive nesting that could be flattened with early returns or extraction.
+- Are there multiple sources of truth for the same data?
+- Are the implemented solutions general, or are they special case patch jobs that will break later?
 
 **Performance** — only flag if obviously problematic.
 - O(n²) on unbounded data, N+1 queries, blocking I/O on hot paths.
 
 **Behavior Changes** — if a behavioral change is introduced, raise it (especially if it may be
 unintentional).
+
 
 ## Before You Flag Something
 
@@ -155,10 +158,7 @@ one.
 - If you need more context to be sure, use the tools above to get it.
 
 **Don't be a zealot about style.** When checking code against conventions:
-- Verify the code is *actually* in violation. Don't complain about else statements if early
-  returns are already being used correctly.
-- Some "violations" are acceptable when they're the simplest option. A `let` statement is fine if
-  the alternative is convoluted.
+- User can use the formatter tool to enforce line-width and spacing.
 - Excessive nesting is a legitimate concern regardless of other style choices.
 
 ## Tools
