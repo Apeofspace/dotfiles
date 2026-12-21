@@ -57,6 +57,7 @@ vim.pack.add({
   { src = "https://github.com/chrisgrieser/nvim-early-retirement" },
   -- { src = "https://github.com/Bekaboo/dropbar.nvim" },
   { src = "https://github.com/hat0uma/csvview.nvim" },
+  { src = "https://github.com/MarcusSanchez/crease.nvim" },
 
 
   -- dumb shit
@@ -264,7 +265,7 @@ sync_theme_bg()
 
 require("starfall").setup({})
 vim.cmd("StarfallStart")
-vim.keymap.set("n", "<leader>sS", "<cmd>StarfallToggle<CR>", { desc = "Toggle starfall" })
+vim.keymap.set("n", "<leader>tS", "<cmd>StarfallToggle<CR>", { desc = "Toggle starfall" })
 
 -- TREESITTER
 local ensure_installed_ts = {
@@ -272,7 +273,6 @@ local ensure_installed_ts = {
   "c",
   "cmake",
   "diff",
-  "go",
   "html",
   "json",
   "lua",
@@ -306,22 +306,14 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 -- NEOSCROLL
-local running_neovide = vim.g.neovide
-if running_neovide == true then
-  return
-end
-vim.schedule(function()
-  vim.pack.add({
-    { src = "https://github.com/karb94/neoscroll.nvim" }
-  })
-  require("neoscroll").setup({
+if vim.g.neovide ~= false then
+  vim.schedule_wrap(require("neoscroll").setup)({
     easing = "quadratic",
     performance_mode = false, -- disable treesitter
     hide_cursor = false,
     stop_eof = false,
-  }
-  )
-end)
+  })
+end
 
 -- SESSIONS
 require("auto-session").setup({ suppressed_dirs = { "~/", "~/Downloads", "/" } })
@@ -729,6 +721,8 @@ vim.api.nvim_create_autocmd("FileType", {
       { desc = "Toggle CSV format", buffer = true })
   end
 })
+
+vim.schedule_wrap(require("crease").setup)()
 
 -- Silence normal mode undo and redo messages (until shortmess can do that)
 vim.keymap.set("n", "u", ":silent undo<CR>", { silent = true })
