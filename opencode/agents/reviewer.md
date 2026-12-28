@@ -12,7 +12,7 @@ permissions:
   - { action: "webfetch",   resource: "*",           effect: "allow" }
   - { action: "websearch",  resource: "*",           effect: "allow" }
   - { action: "skill",      resource: "*",           effect: "allow" }
-  - { action: "external_directory", resource: "*",   effect: "allow" }
+  - { action: "external_directory", resource: "*",   effect: "ask" }
   - { action: "edit",       resource: "*",           effect: "deny" }
   - { action: "question",   resource: "*",           effect: "deny" }
   - { action: "subagent",   resource: "*",           effect: "deny" }

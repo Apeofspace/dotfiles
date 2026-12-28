@@ -1,5 +1,12 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    }
+  ],
   "experimental": {
     "subagent_depth": 2
   },
@@ -60,7 +67,7 @@
         "/usr/bin/uvx",
         "mcp-for-blender"
       ],
-      "enabled": false
+      "enabled": true
     }
   }
 }

@@ -18,7 +18,7 @@
     "sidebar": "auto",
     "scrollbar": true,
     "thinking": "hide",
-    "permissions": "prompt",
+    "permissions": "autoaccept",
     "new_location": "inherit",
     "verbosity": "medium",
     "tps": true,
@@ -37,5 +37,8 @@
   },
   "theme": {
     "name": "opencode"
+  },
+  "scroll": {
+    "acceleration": true
   }
 }

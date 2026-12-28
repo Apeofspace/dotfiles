@@ -17,7 +17,7 @@ permissions:
   # Targeted reads for narrow lookups only; never searches or changes files.
   # Plans may live outside the project (the built-in `plan` agent writes to
   # ~/.opencode/plan); the final `*.env*` deny below still holds.
-  - { action: "external_directory", resource: "*", effect: "allow" }
+  - { action: "external_directory", resource: "*", effect: "ask" }
   - { action: "read",    resource: "*",           effect: "allow" }
 
   # Routing is the job.

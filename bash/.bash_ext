@@ -7,7 +7,8 @@ if [ -d "$HOME/.local/bin" ]; then
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
-export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
+# add nvim and ZVM if its installed
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin:/home/valera/.zvm/bin"
 
 eval "$(fzf --bash)"
 export FZF_DEFAULT_COMMAND="fdfind . -IH"
@@ -50,3 +51,4 @@ export PROTON_ENABLE_WAYLAND=1
 
 # bold bash prompt
 PS1='\[\e[1m\][\u@\h \W]\$\[\e[0m\] '
+

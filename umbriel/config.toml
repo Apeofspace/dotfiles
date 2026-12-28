@@ -24,7 +24,7 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-autostart = ["noctalia",  "Telegram"]
+autostart = ["noctalia",  "Telegram", "hiddify"]
 xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 xwayland_native_resolution = true
@@ -394,7 +394,6 @@ default_maximize = true
 match.app_id = "^kitty$"
 match.at_startup = true
 default_workspace = "6"
-default_maximize = true
 
 [[window_rule]]
 match.app_id = "^kitty$"
